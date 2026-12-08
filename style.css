@@ -1,0 +1,1001 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= MAIN BODY ================= */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #080819;
+    background-color: white;
+}
+
+.main {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* ================= NAVIGATION BAR ================= */
+.navbar {
+    width: 100%;
+    height: 65px;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px;
+    position: relative;
+}
+
+.nav-left{
+    display: flex;
+    gap: 25px;
+    padding-left: 0;
+}
+.nav-right {
+    padding-right: 0;
+    display: flex;
+    gap: 25px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #111;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    color: #888;
+}
+
+/* ================= CENTRE LOGO ================= */
+.logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 30px;
+    font-weight: 300;
+    letter-spacing: 5px;
+    color: #111;
+}
+
+/* ================= HERO IMAGE ================= */
+.hero {
+    width: 100%;
+    height: 110vh;
+    padding: 10px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0 0 18px 18px;
+}
+
+.main-img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 9px;
+}
+
+/* ================= TEXT OVER THE IMAGE ================= */
+.banner-content {
+    position: absolute;
+    left: 50%;
+    bottom: 9%;
+    transform: translateX(-50%);
+    width: 90%;
+    text-align: center;
+    color: white;
+}
+
+.banner-content h1 {
+    font-size: 38px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+/* ================= HERO BUTTON ================= */
+.hero-btn {
+    display: inline-block;
+    padding: 10px 22px;
+    color: white;
+    background-color: transparent;
+    border: 1px solid white;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background-color: white;
+    color: black;
+}
+
+/* ================= SECTION BELOW THE IMAGE ================= */
+.banner-text {
+    width: 75%;
+    margin: 0 auto;
+    padding: 60px 0 40px;
+}
+
+.banner-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    width: 100%;
+}
+
+.banner-heading {
+    width: 45%;
+}
+
+.banner-heading h2 {
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1.2;
+    color: #080819;
+}
+
+.banner-description {
+    width: 55%;
+}
+
+.banner-description p {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: #080819;
+    margin: 0 0 22px;
+}
+
+.discover-btn {
+    display: inline-block;
+    padding: 13px 22px;
+    color: #080819;
+    background-color: white;
+    border: 1px solid #080819;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    transition: 0.3s;
+}
+
+.discover-btn:hover {
+    background-color: #080819;
+    color: white;
+}
+
+
+/* =====================================================
+   PRODUCT SLIDER  (4 cards visible, same as screenshot)
+   ===================================================== */
+
+/* Outer wrapper - arrows are positioned inside this */
+.products {
+    position: relative;
+    width: 100%;
+    padding: 40px 28px 60px;
+}
+
+/* Row that holds all product cards */
+.img-flex {
+    display: flex;
+    gap: 30px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;          /* hide scrollbar (Firefox) */
+}
+
+.img-flex::-webkit-scrollbar {
+    display: none;                  /* hide scrollbar (Chrome/Safari) */
+}
+.list1 img{
+    border-radius: 10px;
+    height: 70vh;
+}
+.list2 img{
+    border-radius: 10px;
+    height: 70vh;
+}
+.list3 img{
+    border-radius: 10px;
+    height: 70vh;
+}
+.list4 img{
+    border-radius: 10px;
+    height: 70vh;
+}
+.list5 img{
+    border-radius: 10px;
+    height: 70vh;
+}
+.list6 img{
+    border-radius: 10px;
+    height: 70vh;
+}
+.list7 img{
+    border-radius: 10px;
+    height: 70vh;
+}
+
+/* One product card = 1/4 of the row */
+.product-card {
+    flex: 0 0 calc((100% - 90px) / 4);
+    scroll-snap-align: start;
+}
+
+/* Rounded image box (3:4 ratio like the screenshot) */
+.product-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #eef3fb;
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+}
+
+.product-card:hover .product-img img {
+    transform: scale(1.03);
+}
+
+/* Name on the left, plus button on the right */
+.product-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.product-name {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #080819;
+}
+
+/* Square "+" button */
+.add-btn {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #080819;
+    border-radius: 4px;
+    background: white;
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 1;
+    color: #080819;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-btn:hover:not(:disabled) {
+    background: #080819;
+    color: white;
+}
+
+.add-btn:disabled {
+    background: #ddd;
+    border-color: #888;
+    color: #555;
+    cursor: not-allowed;
+}
+
+/* Prices */
+.price-row {
+    margin-top: 6px;
+    font-size: 15px;
+}
+
+.old-price {
+    color: #777;
+    text-decoration: line-through;
+    margin-right: 6px;
+}
+
+.offer-price {
+    color: #080819;
+}
+
+/* Out of stock text */
+.stock-text {
+    margin: 6px 0 0 16px;
+    font-size: 15px;
+    color: #444;
+}
+
+/* Dashain offer text */
+.offer-text {
+    margin-top: 4px;
+    font-size: 17px;
+    color: #080819;
+}
+
+/* Round white arrow buttons over the images */
+.slide-btn {
+    position: absolute;
+    top: calc(40px + 28%);
+    z-index: 5;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #080819;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.15);
+}
+
+.slide-prev { left: 52px; }
+.slide-next { right: 52px; }
+
+.slide-btn:hover {
+    background: #080819;
+    color: white;
+}
+
+
+/* ================= TABLET ================= */
+@media screen and (max-width: 900px) {
+
+    .navbar { padding: 0 5%; }
+
+    .nav-left,
+    .nav-right { gap: 12px; }
+
+    .hero {
+        width: 90%;
+        height: 65vh;
+    }
+
+    .banner-text {
+        width: 90%;
+        padding-top: 45px;
+    }
+
+    .banner-heading h2 { font-size: 26px; }
+    .banner-description p { font-size: 16px; }
+
+    /* 2 products per row */
+    .product-card {
+        flex: 0 0 calc((100% - 30px) / 2);
+    }
+}
+
+
+/* ================= MOBILE ================= */
+@media screen and (max-width: 600px) {
+
+    .navbar {
+        height: 60px;
+        padding: 0 12px;
+    }
+
+    .nav-left,
+    .nav-right { gap: 8px; }
+
+    .navbar a {
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+
+    .logo {
+        font-size: 17px;
+        letter-spacing: 2px;
+    }
+
+    .hero {
+        width: 94%;
+        height: 55vh;
+        min-height: 300px;
+    }
+
+    .banner-content { bottom: 8%; }
+
+    .banner-content h1 {
+        font-size: 23px;
+        letter-spacing: 0.5px;
+    }
+
+    .hero-btn {
+        padding: 9px 13px;
+        font-size: 9px;
+    }
+
+    .banner-text {
+        width: 90%;
+        padding: 35px 0;
+    }
+
+    .banner-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .banner-heading,
+    .banner-description { width: 100%; }
+
+    .banner-heading h2 { font-size: 27px; }
+
+    .banner-description p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .discover-btn {
+        padding: 11px 16px;
+        font-size: 12px;
+    }
+
+    /* Products: 1.3 cards visible so the next one peeks in */
+    .products { padding: 30px 12px 40px; }
+
+    .product-card { flex: 0 0 78%; }
+
+    .product-name { font-size: 15px; }
+
+    .slide-prev { left: 22px; }
+    .slide-next { right: 22px; }
+}
+.button{
+    display: flex;             /* Place both buttons in a row */
+    justify-content: flex-start; /* Align buttons to the left */
+    align-items: center;       /* Align buttons vertically */
+    gap: 50px;                  /* Remove the gap between buttons */
+    width: 100%;               /* Use the full available width */
+    margin-top: 110px;          /* Add 25px above the button container */
+    padding: 10px;              /* Remove inner spacing */
+}
+/* Common styling for both buttons */
+
+.btn1{
+    width: 160px;              /* Set each button width to 160px */
+    min-height: 45px;          /* Set the minimum button height */
+    padding: 10px;             /* Add inner spacing */
+    margin: 10px;              /* Add 90px outside margin on all four sides */
+    display: flex;             /* Use Flexbox inside the button */
+    justify-content: center;   /* Centre the text horizontally */
+    align-items: center;       /* Centre the text vertically */
+    font-family: Arial, sans-serif; /* Set the font */
+    font-size: 16px;           /* Set the text size */
+    font-weight: 400;          /* Use normal font thickness */
+    border: 1px solid #08081f; /* Add a dark border */
+    border-radius: 20px;        /* Set the corner radius to 5px */
+    cursor: pointer;           /* Show a pointer cursor */
+    transition: background-color 0.3s, color 0.3s; /* Smoothly animate background and text colors */
+}
+.btn2 {
+    width: 160px;              /* Set each button width to 160px */
+    min-height: 45px;          /* Set the minimum button height */
+    padding: 10px;             /* Add inner spacing */
+    margin: 10px;              /* Add 90px outside margin on all four sides */
+    display: flex;             /* Use Flexbox inside the button */
+    justify-content: center;   /* Centre the text horizontally */
+    align-items: center;       /* Centre the text vertically */
+    font-family: Arial, sans-serif; /* Set the font */
+    font-size: 16px;           /* Set the text size */
+    font-weight: 400;          /* Use normal font thickness */
+    border: 1px solid #08081f; /* Add a dark border */
+    border-radius: 20px;        /* Set the corner radius to 5px */
+    cursor: pointer;           /* Show a pointer cursor */
+    transition: background-color 0.3s, color 0.3s; /* Smoothly animate background and text colors */
+}
+/* First button: NEW ARRIVALS */
+.btn1 {
+    background-color: #08081f; /* Set a dark background */
+    color: white;              /* Set white text */
+}
+/* Second button: TRENDINGS */
+
+.btn2 {
+    background-color: white;   /* Set a white background */
+    color: #08081f;            /* Set dark text */
+}
+/* Hover effect for both buttons */
+
+.btn1:hover {
+    background-color: black; /* Change the background to black */
+    color: white;             /* Change the text to white */
+    border-color: black;      /* Change the border to black */
+}
+.btn2:hover {
+    background-color: black; /* Change the background to black */
+    color: white;             /* Change the text to white */
+    border-color: black;      /* Change the border to black */
+}
+
+
+/* ================= SECOND PRODUCT ROW ================= */
+
+.anotherlist {
+    display: flex;
+    gap: 70px;
+    width: 100%;
+    border-radius: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.anotherlist::-webkit-scrollbar {
+    display: none;
+}
+
+/* Product 1 */
+.listl1 {
+    flex: 0 0 calc((100% - 90px) / 4);
+    scroll-snap-align: start;
+}
+
+.listl1 img {
+    width: 110%;
+    height: 70vh;
+    border-radius: 10px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Product 2 */
+.list12 {
+    flex: 0 0 calc((100% - 90px) / 4);
+    scroll-snap-align: start;
+}
+
+.list12 img {
+    width: 110%;
+    height: 70vh;
+    border-radius: 10px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Product 3 */
+.list13 {
+    flex: 0 0 calc((100% - 90px) / 4);
+    scroll-snap-align: start;
+}
+
+.list13 img {
+    width: 110%;
+    height: 70vh;
+    border-radius: 10px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Product 4 */
+.list14 {
+    flex: 0 0 calc((100% - 90px) / 4);
+    scroll-snap-align: start;
+}
+
+.list14 img {
+    width: 110%;
+    height: 70vh;
+    border-radius: 10px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Product 5 */
+.list15 {
+    flex: 0 0 calc((100% - 90px) / 4);
+    scroll-snap-align: start;
+}
+
+.list15 img {
+    width: 110%;
+    height: 70vh;
+    border-radius: 10px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Product 6 */
+.list16 {
+    flex: 0 0 calc((100% - 90px) / 4);
+    scroll-snap-align: start;
+}
+
+.list16 img {
+    width: 110%;
+    height: 70vh;
+    border-radius: 10px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Product 7 */
+.list17 {
+    flex: 0 0 calc((100% - 90px) / 4);
+    scroll-snap-align: start;
+}
+
+.list17 img {
+    width: 110%;
+    height: 70vh;
+    border-radius: 10px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Product names */
+.anotherlist .product-name {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-top: 22px;
+    color: #080819;
+}
+/* ================= HUBA SIMULATION COLLECTION SECTION ================= */
+
+.huba-sim-hero {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    height: 520px;
+    margin: 48px auto 24px auto;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #111111;
+}
+
+.huba-sim-hero__img {
+    width: 100%;
+    height: 100%;
+    margin: 50px 30px;
+    object-fit: cover;
+    object-position: center 35%;
+    display: block;
+}
+
+.huba-sim-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.28);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 24px;
+    text-align: center;
+}
+
+.huba-sim-hero__title {
+    color: #ffffff;
+    font-size: clamp(1.35rem, 2.8vw, 2.35rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.huba-sim-hero__btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.25);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.huba-sim-hero__btn:hover {
+    background-color: #000000;
+    border-color: #000000;
+    color: #ffffff;
+}
+
+.huba-sim-hero__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background-color: rgba(0, 0, 0, 0.25);
+    color: #ffffff;
+    font-size: 1rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.huba-sim-hero__arrow:hover {
+    background-color: #000000;
+    border-color: #000000;
+}
+
+.huba-sim-hero__arrow--prev {
+    left: 24px;
+}
+
+.huba-sim-hero__arrow--next {
+    right: 24px;
+}
+
+@media (max-width: 768px) {
+    .huba-sim-hero {
+        height: 360px;
+        border-radius: 12px;
+    }
+
+    .huba-sim-hero__arrow--prev {
+        left: 12px;
+    }
+
+    .huba-sim-hero__arrow--next {
+        right: 12px;
+    }
+}
+/* ================= OUR SERVICES SECTION ================= */
+
+.huba-services {
+    max-width: 1280px;
+    margin: 72px auto 64px auto;
+    padding: 0 32px;
+    text-align: center;
+}
+
+.huba-services__header {
+    max-width: 780px;
+    margin: 0 auto 52px auto;
+}
+
+.huba-services__eyebrow {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #111111;
+    margin: 0 0 8px 0;
+}
+
+.huba-services__subtitle {
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1.25;
+    color: #1a1a1a;
+    margin: 0 0 20px 0;
+}
+
+.huba-services__intro {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: #333333;
+    margin: 0;
+}
+
+.huba-services__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+}
+
+.huba-services__item {
+    padding: 8px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.huba-services__item:not(:last-child) {
+    border-right: 1px solid #e5e5e5;
+}
+
+.huba-services__icon {
+    width: 76px;
+    height: 76px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 24px;
+}
+
+.huba-services__title {
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #111111;
+    margin: 0 0 12px 0;
+}
+
+.huba-services__desc {
+    max-width: 260px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #666666;
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .huba-services__grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .huba-services__item {
+        padding: 0 16px 28px 16px;
+    }
+
+    .huba-services__item:not(:last-child) {
+        border-right: none;
+        border-bottom: 1px solid #e5e5e5;
+    }
+}
+
+@media (max-width: 600px) {
+    .huba-services {
+        margin: 48px auto 40px auto;
+        padding: 0 18px;
+    }
+
+    .huba-services__subtitle {
+        font-size: 1.55rem;
+    }
+}
+
+/* ================= FOOTER SECTION ================= */
+
+.huba-footer {
+    width: 100%;
+    background-color: #ffffff;
+    border-top: 1px solid #ececec;
+    color: #222222;
+    margin-top: 48px;
+}
+
+.huba-footer__top {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 64px 40px 56px 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    align-items: start;
+}
+
+.huba-footer__heading {
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #111111;
+    margin: 0 0 22px 0;
+}
+
+.huba-footer__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.huba-footer__list a,
+.huba-footer__link {
+    color: #2b2b2b;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.huba-footer__list a:hover,
+.huba-footer__link:hover {
+    color: #000000;
+    text-decoration: underline;
+}
+
+.huba-footer__store {
+    margin-bottom: 18px;
+}
+
+.huba-footer__store:last-child {
+    margin-bottom: 0;
+}
+
+.huba-footer__store-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #111111;
+    margin: 0 0 4px 0;
+}
+
+.huba-footer__store-addr {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: #333333;
+    margin: 0;
+}
+
+.huba-footer__contact-group {
+    margin-bottom: 18px;
+}
+
+.huba-footer__label {
+    font-size: 0.9rem;
+    color: #2b2b2b;
+    margin: 0 0 6px 0;
+}
+
+.huba-footer__social {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.huba-footer__bottom {
+    border-top: 1px solid #ececec;
+    padding: 36px 24px 32px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+}
+
+.huba-footer__logo {
+    width: 84px;
+    height: 84px;
+    object-fit: contain;
+    display: block;
+}
+
+.huba-footer__copyright {
+    font-size: 0.85rem;
+    color: #333333;
+    margin: 0;
+}
+
+@media (max-width: 960px) {
+    .huba-footer__top {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 48px 24px 40px 24px;
+    }
+}
+
+@media (max-width: 560px) {
+    .huba-footer__top {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 40px 20px 32px 20px;
+    }
+}
